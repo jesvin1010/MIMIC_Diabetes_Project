@@ -1,0 +1,118 @@
+MULTIMODAL ATTENTION FUSION FOR TYPE-2 DIABETES PREDICTION (MIMIC): AUTOMATED RESEARCH REPORT
+============================================================================================
+Generated: 2026-11-12 16:37:11 | seed 42 | split mode: original
+
+1. OBJECTIVE AND DESIGN
+--------------------------------------------------------------------------------------------
+Four patient-level experiments on one cohort and one split: (1) structured-only, (2) PubMedBERT-only,
+(3) concatenation fusion, (4) attention fusion (main contribution). Both pretrained encoders are frozen.
+Structured branch : existing preprocessor (24 raw columns -> 81 inputs) -> existing encoder -> 32-d embedding.
+Text branch       : existing PubMedBERT chunked-512 model; 512-token windows, overlap 64, stride 446; pooler output per chunk,
+                    mean over chunks per patient; original patient-level probability (mean chunk probability) kept for the original-logic baseline.
+Fusion            : projections to 128-d; concatenation head vs learnable additive modality attention with softmax weights.
+Execution        : TensorFlow and PyTorch ran in separate worker processes; embeddings were exchanged through disk.
+Hardware checks   : PyTorch GPU verified = True; TensorFlow GPU verified = False (TF worker device: /CPU:0).
+
+TASK FRAMING: retrospective diagnosis classification at discharge (no diagnosis date available; notes cannot be shown to precede diagnosis). Not an early-prediction study.
+
+2. COHORT AND SPLIT
+--------------------------------------------------------------------------------------------
+Eligible patients (present in both modalities, labels agree): 21354; class counts {0: 10436, 1: 10918}
+Structured patients: 22534 | text patients: 21354 | aligned: 21354 | structured patients without notes: 1180 | patients with multiple notes: 0
+Structured-only on the 1180 patients without notes: ROC-AUC 0.9136, F1 0.7431
+Patients only in text data: 0 | only in structured data: 1180 | label conflicts: 0
+Split sizes: train 14947, val 3203, test 3204
+Original seed-42 split reproduced: sizes match = True; patient order matches chunk-distribution file = True
+
+3. LEAKAGE CHECKS
+--------------------------------------------------------------------------------------------
+[PASS] target/identifier not in structured inputs: 24 raw inputs, none named diagnosed/subject_id
+[PASS] embeddings built without target/identifier: the structured worker selects columns by preprocessor.feature_names_in_; the text worker reads only the text column for modelling
+[PASS] subject_id carries no label signal: rank-AUC of numeric subject_id vs diagnosed = 0.506
+[PASS] duplicate patient IDs: none in either modality (verified in Section 12)
+[PASS] label agreement between modalities: 0 conflicts in the aligned patients
+[WARN] diabetes terms inside notes: 97.8% of class-1 vs 60.4% of class-0 notes contain at least one term; risk HIGH. Notes are not modified; text performance may partly reflect these cues
+[PASS] literal 'diagnosed: 0/1' pattern in notes: 0 notes
+[WARN] note timestamps vs diagnosis time: no charttime/storetime column in the notes CSV; 
+[WARN] task framing: no diagnosis date is available in any provided file, so notes cannot be shown to precede diagnosis. Treated as RETROSPECTIVE diagnosis classification at discharge, not early risk prediction
+[WARN] structured target-adjacent variables: single-variable ROC-AUC: HbA1c 0.811, glucose 0.790; HbA1c>=6.5 in {0: 0.171, 1: 0.667}. These are diagnostic criteria, so structured performance is partly diagnostic-test information
+[WARN] structured features that are label-adjacent: hba1c/glucose are diagnostic criteria; *_measured and *_missing encode test ordering. Kept because the encoder was trained on them; interpret structured performance accordingly
+[PASS] class balance across splits: positive rates {'train': 0.511, 'val': 0.511, 'test': 0.511}
+[PASS] patient split overlap: no subject_id in more than one split (one note row per patient, so all notes/chunks of a patient share one split)
+[PASS] identical notes across patients/splits: 0 patients share an identical note text; 0 such note texts span more than one split
+[PASS] single structured column almost determines the label: max single-column train AUC = 0.810
+[PASS] metrics are patient-level and use identical test patients: 3204 test patients, one prediction per patient for all 5 experiments
+
+4. TEST RESULTS (thresholds chosen on validation patients only)
+--------------------------------------------------------------------------------------------
+Model                                        Acc    Prec     Rec    Spec      F1  ROC-AUC  PR-AUC
+Structured only                           0.8349  0.8138  0.8779  0.7899  0.8446   0.8968  0.8858
+PubMedBERT (original logic)               0.8645  0.8512  0.8907  0.8372  0.8705   0.9387  0.9420
+PubMedBERT (frozen-embedding head)        0.9082  0.9302  0.8871  0.9304  0.9081   0.9596  0.9678
+Concatenation fusion                      0.9073  0.9236  0.8926  0.9227  0.9078   0.9670  0.9718
+Attention fusion                          0.9054  0.9164  0.8968  0.9144  0.9065   0.9634  0.9687
+PubMedBERT (original logic, fixed 0.5)    0.8489  0.8002  0.9389  0.7548  0.8640   0.9387  0.9420
+
+  Structured only                          threshold 0.438 | ROC-AUC 95% CI [0.8851, 0.9074] | F1 95% CI [0.8309, 0.8572]
+  PubMedBERT (original logic)              threshold 0.582 | ROC-AUC 95% CI [0.9304, 0.9461] | F1 95% CI [0.8571, 0.8824]
+  PubMedBERT (frozen-embedding head)       threshold 0.664 | ROC-AUC 95% CI [0.9525, 0.9657] | F1 95% CI [0.8968, 0.9180]
+  Concatenation fusion                     threshold 0.639 | ROC-AUC 95% CI [0.9610, 0.9722] | F1 95% CI [0.8970, 0.9178]
+  Attention fusion                         threshold 0.541 | ROC-AUC 95% CI [0.9568, 0.9689] | F1 95% CI [0.8963, 0.9163]
+
+Reproducibility of the original PubMedBERT predictor at threshold 0.5 (recomputed vs historical file, percentage points): max abs diff 0.00
+
+5. COMPARISON
+--------------------------------------------------------------------------------------------
+Highest test ROC-AUC: Concatenation fusion (0.9670).
+Modality contribution: frozen-embedding test ROC-AUC structured 0.8968 vs text 0.9596; the text modality is stronger on its own here (see ablation for its removal effect).
+Attention vs concatenation test ROC-AUC: 0.9634 vs 0.9670; vs best single modality 0.9596. Whether these gaps are meaningful is given by the paired intervals below.
+  Attention - concatenation                 roc_auc  diff -0.0035 [-0.0055, -0.0016] -> interval excludes zero
+  Attention - concatenation                 f1       diff -0.0012 [-0.0063, +0.0035] -> interval includes zero (not distinguishable on this test set)
+  Attention - structured only               roc_auc  diff +0.0666 [+0.0561, +0.0778] -> interval excludes zero
+  Attention - structured only               f1       diff +0.0617 [+0.0483, +0.0751] -> interval excludes zero
+  Attention - PubMedBERT embedding head     roc_auc  diff +0.0039 [+0.0013, +0.0069] -> interval excludes zero
+  Attention - PubMedBERT embedding head     f1       diff -0.0015 [-0.0071, +0.0038] -> interval includes zero (not distinguishable on this test set)
+  Attention - PubMedBERT original logic     roc_auc  diff +0.0248 [+0.0199, +0.0301] -> interval excludes zero
+  Attention - PubMedBERT original logic     f1       diff +0.0360 [+0.0269, +0.0459] -> interval excludes zero
+Train/val/test ROC-AUC per model:
+  Structured only                         0.9069 / 0.8989 / 0.8968
+  PubMedBERT (original logic)             0.9690 / 0.9308 / 0.9387
+  PubMedBERT (frozen-embedding head)      0.9892 / 0.9576 / 0.9596
+  Concatenation fusion                    0.9922 / 0.9658 / 0.9670
+  Attention fusion                        0.9897 / 0.9614 / 0.9634
+
+6. MODALITY ATTENTION (explanatory, not causal)
+--------------------------------------------------------------------------------------------
+Test mean weights: structured 0.1852 (sd 0.0995), text 0.8148 (sd 0.0995); text weight range [0.356, 0.979].
+Text weight by true class: 0 -> 0.8440, 1 -> 0.7868; correct vs incorrect predictions: 0.8149 vs 0.8139.
+Mean text weight by split: train 0.8120, val 0.8114, test 0.8148 (differences across splits can reflect training exposure of the text encoder).
+Attention weights describe how this trained model allocates weight between projected embeddings; they do not prove causality.
+
+7. SHAP / ATTRIBUTION
+--------------------------------------------------------------------------------------------
+Method: SHAP GradientExplainer (expected gradients); additivity error 0.4887 logits; 300 test patients, 100 background patients.
+Original clinical features (mean |attribution|, logit units): hba1c 0.4014, glucose 0.2152, admission_location 0.0685, anchor_age 0.0673, BMI_measured 0.0665, admission_type 0.0606, diastolic_bp 0.0577, race 0.0497
+Block totals: structured 0.6764; text latent 3.5444. Text-side values refer to latent PubMedBERT dimensions and do not explain clinical variables.
+
+8. MODALITY ABLATION (test)
+--------------------------------------------------------------------------------------------
+  Full attention fusion                          ROC-AUC 0.9634 [0.9568, 0.9689] | F1 0.9065 | delta AUC vs full +0.0000 
+  Without structured (retrained)                 ROC-AUC 0.9602 [0.9533, 0.9662] | F1 0.9064 | delta AUC vs full -0.0032 [-0.0062, -0.0005]
+  Without text (retrained)                       ROC-AUC 0.8962 [0.8844, 0.9068] | F1 0.8431 | delta AUC vs full -0.0673 [-0.0782, -0.0564]
+  Full model, structured masked at inference     ROC-AUC 0.9555 [0.9484, 0.9622] | F1 0.9035 | delta AUC vs full -0.0079 [-0.0106, -0.0054]
+  Full model, text masked at inference           ROC-AUC 0.8891 [0.8775, 0.9001] | F1 0.8328 | delta AUC vs full -0.0743 [-0.0860, -0.0631]
+
+9. LIMITATIONS
+--------------------------------------------------------------------------------------------
+- Evaluation unseen by BOTH pretrained encoders was NOT established: the structured model's training patients are unknown (no split file supplied). Test patients were not used to update PubMedBERT weights.
+- Fusion heads were trained on 14947 patients that PubMedBERT was fine-tuned on; text embeddings of those patients are more separable than unseen patients' (see train/test AUC gaps).
+- Notes contain diabetes-related terms (risk HIGH); notes were not modified, so text performance may partly reflect explicit cues.
+- HbA1c, glucose and their measured/missing indicators are label-adjacent structured features: {'hba1c_auc': 0.8106433866955077, 'glucose_auc': 0.7898557582550385, 'hba1c_ge_6_5_rate_by_class': {0: 0.171, 1: 0.667}, 'glucose_hba1c_missing_rate': 0.0, 'bmi_prevalence_by_measured': {0: 0.241, 1: 0.551}, 'class_balance_structured_csv': {0: 11267, 1: 11267}}.
+- The structured dataset is balanced by construction, so predictive values do not reflect real prevalence.
+- Frozen encoders, single seed and single split; intervals reflect test-sample variability only, not retraining variability.
+- Retrospective single-database analysis. Not validated for clinical use.
+
+10. ARTIFACTS
+--------------------------------------------------------------------------------------------
+Output root: c:\Users\Kaila\OneDrive\Desktop\jesvin\processed_data\multimodal
+Results CSV/JSON in results/, figures in visualizations/, models in models/, embeddings in data/.

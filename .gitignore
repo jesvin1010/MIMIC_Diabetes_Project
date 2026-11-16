@@ -1,0 +1,37 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# MIMIC datasets and model artifacts
+artifacts/multimodal/data/
+artifacts/multimodal/models/
+
+# Large model files
+*.npz
+*.safetensors
+*.keras
+*.h5
+
+# Patient-level research outputs
+artifacts/multimodal/explainability/
+artifacts/multimodal/results/
+artifacts/multimodal/visualizations/
+artifacts/multimodal/workers/worker_config.json
+
+# Generated visualizations
+artifacts/multimodal/visualizations/

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | MIMIC Diabetes Diagnosis System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        .register-container {
+            background: white;
+            width: 100%;
+            max-width: 560px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b57;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #173b57;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 28px;
+            background: #173b57;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #245777;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: #fef2f2;
+            color: #991b1b;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .note {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Register with the MIMIC Diabetes Diagnosis System
+        </p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ 'success' if category == 'success' else '' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+
+            <h3 class="section-title">Account Information</h3>
+
+            <label for="full_name">Full Name</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+            >
+
+            <label for="role">Account Type</label>
+            <select id="role" name="role" required>
+                <option value="">Select account type</option>
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+            </select>
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                required
+            >
+
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                minlength="8"
+                required
+            >
+
+            <h3 class="section-title">Patient Information</h3>
+
+            <label for="date_of_birth">Date of Birth</label>
+            <input
+                type="date"
+                id="date_of_birth"
+                name="date_of_birth"
+            >
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+            >
+
+            <h3 class="section-title">Doctor Information</h3>
+
+            <label for="specialization">Specialization</label>
+            <input
+                type="text"
+                id="specialization"
+                name="specialization"
+                placeholder="e.g. General Medicine"
+            >
+
+            <label for="license_number">Medical License Number</label>
+            <input
+                type="text"
+                id="license_number"
+                name="license_number"
+            >
+
+            <label for="hospital">Hospital / Institution</label>
+            <input
+                type="text"
+                id="hospital"
+                name="hospital"
+            >
+
+            <p class="note">
+                Doctor accounts require administrator verification.
+            </p>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <div class="footer">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Login here</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

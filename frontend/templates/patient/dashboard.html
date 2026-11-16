@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | MIMIC Diabetes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #173b65;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        header h2 {
+            margin-top: 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .card h3 {
+            color: #173b65;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-top: 10px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .button.disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        .information {
+            margin-top: 25px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MIMIC Diabetes Diagnosis System</h2>
+    <p>Patient Portal</p>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h1>Welcome, {{ current_user.full_name }}!</h1>
+        <p>
+            Manage your account and access the multimodal
+            diabetes research assessment system.
+        </p>
+    </div>
+
+    <div class="card-container">
+
+        <!-- Patient Profile -->
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>
+                View and manage your personal account information.
+            </p>
+
+            <a href="{{ url_for('patient.profile') }}" class="button">
+                View Profile
+            </a>
+        </div>
+
+        <!-- New Assessment -->
+        
+        <div class="card">
+           <h3>New Assessment</h3>
+           <p>
+               Access the multimodal diabetes research assessment
+               workflow using prepared clinical records.
+           </p>
+
+           <a href="{{ url_for('patient.assessment') }}" class="button">
+              Start Assessment
+           </a>
+        </div>
+
+
+        <!-- Prediction History -->
+        
+        <div class="card">
+          <h3>Prediction History</h3>
+          <p>
+             View your previous assessment results, probabilities
+             and model attention weights.
+          </p>
+
+          <a href="{{ url_for('patient.history') }}" class="button">
+             View History
+          </a>
+        </div>
+
+
+    <!-- Important Information -->
+    <div class="card information">
+        <h3>Important Information</h3>
+
+        <p>
+            This application uses machine-learning models developed
+            using retrospective MIMIC clinical data.
+        </p>
+
+        <p>
+            Predictions are research-based classification outputs.
+            They are not confirmed diagnoses and must not replace
+            professional medical evaluation.
+        </p>
+    </div>
+
+    <a href="{{ url_for('auth.logout') }}" class="button logout">
+        Logout
+    </a>
+
+</main>
+
+<footer>
+    MIMIC Diabetes Diagnosis System
+</footer>
+
+</body>
+</html>

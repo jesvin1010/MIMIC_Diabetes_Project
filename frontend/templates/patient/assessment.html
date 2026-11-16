@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Assessment | MIMIC Diabetes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #173b65;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 26px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+            margin-bottom: 22px;
+        }
+
+        h1, h3 {
+            color: #173b65;
+        }
+
+        p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 5px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .notice {
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 15px;
+            border-radius: 5px;
+            color: #92400e;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .data-item {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 7px;
+        }
+
+        .data-item strong {
+            display: block;
+            color: #173b65;
+            font-size: 13px;
+            margin-bottom: 7px;
+            text-transform: capitalize;
+        }
+
+        .data-item span {
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 7px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-top: 12px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .secondary {
+            background: #64748b;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            background: #eff6ff;
+            color: #1e40af;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .result-positive {
+            color: #b45309;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .result-negative {
+            color: #15803d;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .result-detail {
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .attention-item {
+            margin: 18px 0;
+        }
+
+        .bar {
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #2563eb;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MIMIC Diabetes Diagnosis System</h2>
+    <p>New Assessment</p>
+</header>
+
+<main>
+
+    <h1>Multimodal Diabetes Assessment</h1>
+
+    <p>
+        Review the prepared demonstration record before generating
+        a classification output.
+    </p>
+
+    <div class="notice">
+        <strong>Demonstration mode:</strong>
+        This record contains synthetic structured data and a
+        fabricated clinical note. It is not an actual patient record.
+        Its prediction is for software demonstration only.
+    </div>
+
+    <div class="card">
+
+        <span class="status">Synthetic demonstration record</span>
+
+        <h3 id="record-name">Loading record...</h3>
+
+        <p id="record-id"></p>
+
+        <div id="loading-message" class="message">
+            Retrieving demonstration record...
+        </div>
+
+        <div id="error-message" class="message error hidden"></div>
+
+    </div>
+
+    <div id="record-content" class="hidden">
+
+        <div class="card">
+
+            <h3>Structured Clinical Data</h3>
+
+            <p>
+                The following 24 structured features are prepared
+                for the structured-data encoder.
+            </p>
+
+            <div id="structured-data" class="data-grid"></div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Clinical Note</h3>
+
+            <div id="clinical-note" class="note"></div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Generate Prediction</h3>
+
+            <p>
+                The structured encoder, PubMedBERT text encoder
+                and attention-fusion model will process these inputs.
+            </p>
+
+            <button
+                id="predict-button"
+                class="button"
+                disabled
+                type="button"
+            >
+                Generate Prediction
+            </button>
+
+            <div id="prediction-message" class="message hidden"></div>
+
+        </div>
+
+    </div>
+
+    <div id="result-card" class="card hidden">
+
+        <h3>Prediction Result</h3>
+
+        <div id="predicted-label"></div>
+
+        <p id="probability" class="result-detail"></p>
+
+        <p id="threshold" class="result-detail"></p>
+
+        <p id="prediction-id" class="result-detail"></p>
+
+        <h3>Model Attention Weights</h3>
+
+        <p>
+            These weights represent the relative contribution of
+            the two modalities within the attention-fusion model.
+            They are not causal or clinical explanations.
+        </p>
+
+        <div id="attention-results"></div>
+
+        <p id="model-name" class="result-detail"></p>
+
+        <a
+            href="{{ url_for('patient.history') }}"
+            class="button"
+        >
+            View Prediction History
+        </a>
+
+    </div>
+
+    <a
+        href="{{ url_for('auth.patient_dashboard') }}"
+        class="button secondary"
+    >
+        Back to Dashboard
+    </a>
+
+</main>
+
+<footer>
+    MIMIC Diabetes Diagnosis System
+</footer>
+
+
+<script>
+
+    const loadingMessage = document.getElementById("loading-message");
+    const errorMessage = document.getElementById("error-message");
+    const recordContent = document.getElementById("record-content");
+    const predictButton = document.getElementById("predict-button");
+    const predictionMessage = document.getElementById("prediction-message");
+    const resultCard = document.getElementById("result-card");
+
+    let demoRecord = null;
+
+
+    function displayStructuredData(data) {
+
+        const container = document.getElementById("structured-data");
+
+        container.replaceChildren();
+
+        Object.entries(data).forEach(([key, value]) => {
+
+            const item = document.createElement("div");
+            item.className = "data-item";
+
+            const label = document.createElement("strong");
+            label.textContent = key.replaceAll("_", " ");
+
+            const content = document.createElement("span");
+            content.textContent =
+                value === null ? "Missing" : String(value);
+
+            item.appendChild(label);
+            item.appendChild(content);
+
+            container.appendChild(item);
+
+        });
+    }
+
+
+    async function loadDemoRecord() {
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('patient.demo_record') }}",
+                {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    },
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to load demonstration record."
+                );
+            }
+
+            demoRecord = data.record;
+
+            document.getElementById("record-name").textContent =
+                demoRecord.record_name;
+
+            document.getElementById("record-id").textContent =
+                "Record ID: " + demoRecord.record_id;
+
+            displayStructuredData(demoRecord.structured_data);
+
+            document.getElementById("clinical-note").textContent =
+                demoRecord.clinical_note;
+
+            loadingMessage.classList.add("hidden");
+            recordContent.classList.remove("hidden");
+
+            predictButton.disabled = false;
+
+        } catch (error) {
+
+            loadingMessage.classList.add("hidden");
+
+            errorMessage.textContent =
+                error.message || "An unexpected error occurred.";
+
+            errorMessage.classList.remove("hidden");
+
+        }
+    }
+
+
+    function displayAttention(attention) {
+
+        const container = document.getElementById("attention-results");
+
+        container.replaceChildren();
+
+        const modalities = [
+            {
+                name: "Structured Data",
+                value: Number(attention.structured)
+            },
+            {
+                name: "Clinical Text",
+                value: Number(attention.text)
+            }
+        ];
+
+        modalities.forEach(item => {
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "attention-item";
+
+            const percentage = Math.max(
+                0,
+                Math.min(100, item.value * 100)
+            );
+
+            const label = document.createElement("strong");
+
+            label.textContent =
+                `${item.name}: ${percentage.toFixed(2)}%`;
+
+            const bar = document.createElement("div");
+            bar.className = "bar";
+
+            const fill = document.createElement("div");
+            fill.className = "bar-fill";
+            fill.style.width = `${percentage}%`;
+
+            bar.appendChild(fill);
+
+            wrapper.appendChild(label);
+            wrapper.appendChild(bar);
+
+            container.appendChild(wrapper);
+
+        });
+    }
+
+
+    function displayPrediction(data) {
+
+        const prediction = data.prediction;
+
+        const label = document.getElementById("predicted-label");
+
+        label.textContent = prediction.predicted_label;
+
+        label.className =
+            prediction.predicted_class === 1
+                ? "result-positive"
+                : "result-negative";
+
+        document.getElementById("probability").textContent =
+            "Classification probability: " +
+            (prediction.probability * 100).toFixed(2) + "%";
+
+        document.getElementById("threshold").textContent =
+            "Classification threshold: " +
+            Number(prediction.threshold).toFixed(4);
+
+        document.getElementById("prediction-id").textContent =
+            "Prediction ID: " + data.prediction_id;
+
+        document.getElementById("model-name").textContent =
+            "Model: " + data.model.name;
+
+        displayAttention(data.attention);
+
+        resultCard.classList.remove("hidden");
+
+        resultCard.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+
+
+    async function generatePrediction() {
+
+        if (!demoRecord) {
+            return;
+        }
+
+        predictButton.disabled = true;
+
+        predictionMessage.textContent =
+            "Processing structured data and clinical text. Please wait...";
+
+        predictionMessage.classList.remove("hidden", "error");
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('prediction.run_prediction') }}",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        structured_data: demoRecord.structured_data,
+                        clinical_note: demoRecord.clinical_note
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Prediction generation failed."
+                );
+            }
+
+            predictionMessage.textContent =
+                "Prediction generated and saved successfully.";
+
+            displayPrediction(data);
+
+        } catch (error) {
+
+            predictionMessage.textContent =
+                error.message || "Unable to generate prediction.";
+
+            predictionMessage.classList.add("error");
+
+            predictButton.disabled = false;
+
+        }
+    }
+
+
+    predictButton.addEventListener(
+        "click",
+        generatePrediction
+    );
+
+
+    loadDemoRecord();
+
+</script>
+
+</body>
+</html>

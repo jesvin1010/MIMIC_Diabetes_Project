@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MIMIC Diabetes</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #173b65;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        .field {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .field strong {
+            display: block;
+            color: #64748b;
+            margin-bottom: 7px;
+        }
+
+        .field span {
+            font-size: 16px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MIMIC Diabetes Diagnosis System</h2>
+    <p>Patient Profile</p>
+</header>
+
+<main>
+
+    <h1>My Profile</h1>
+
+    <div class="field">
+        <strong>Full Name</strong>
+        <span>{{ user.full_name }}</span>
+    </div>
+
+    <div class="field">
+        <strong>Email</strong>
+        <span>{{ user.email }}</span>
+    </div>
+
+    <div class="field">
+        <strong>Account Type</strong>
+        <span>{{ user.role|title }}</span>
+    </div>
+
+    <div class="field">
+        <strong>Date of Birth</strong>
+        <span>
+            {{ profile.date_of_birth if profile and profile.date_of_birth else "Not provided" }}
+        </span>
+    </div>
+
+    <div class="field">
+        <strong>Gender</strong>
+        <span>
+            {{ profile.gender if profile and profile.gender else "Not provided" }}
+        </span>
+    </div>
+
+    <div class="field">
+        <strong>Phone Number</strong>
+        <span>
+            {{ profile.phone if profile and profile.phone else "Not provided" }}
+        </span>
+    </div>
+
+    <a href="{{ url_for('auth.patient_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MIMIC Diabetes</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 35px;
+        }
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+        .actions {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        a {
+            display: inline-block;
+            margin: 10px 10px 0 0;
+            padding: 12px 18px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        a.logout {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>MIMIC Diabetes Diagnosis System</h2>
+    <p>Administrator Dashboard</p>
+</header>
+
+<main>
+    <h2>System Overview</h2>
+
+    <div class="cards">
+        <div class="card">
+            <p>Total Users</p>
+            <div class="number">{{ total_users }}</div>
+        </div>
+
+        <div class="card">
+            <p>Registered Patients</p>
+            <div class="number">{{ total_patients }}</div>
+        </div>
+
+        <div class="card">
+            <p>Registered Doctors</p>
+            <div class="number">{{ total_doctors }}</div>
+        </div>
+
+        <div class="card">
+            <p>Pending Doctor Approvals</p>
+            <div class="number">{{ pending_doctors }}</div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <h3>Administration</h3>
+
+        <a href="{{ url_for('admin.pending_doctors') }}">
+            Review Doctor Applications
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}" class="logout">
+            Logout
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

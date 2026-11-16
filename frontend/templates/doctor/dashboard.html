@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | MIMIC Diabetes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #173b65;
+            color: white;
+            padding: 22px 40px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .card h3 {
+            color: #173b65;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-top: 10px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .verified {
+            background: #dcfce7;
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>MIMIC Diabetes Diagnosis System</h2>
+    <p>Doctor Portal</p>
+</header>
+
+<main>
+
+    <div class="welcome">
+        <h1>Welcome, Dr. {{ current_user.full_name }}!</h1>
+        <p>Manage your authorized patients and review their assessment information.</p>
+    </div>
+
+    {% if verification_status == "pending" %}
+
+        <div class="status">
+            <h3>Verification Pending</h3>
+            <p>
+                Your doctor account is awaiting administrator verification.
+                Dashboard services will become available after approval.
+            </p>
+        </div>
+
+    {% elif verification_status == "rejected" %}
+
+        <div class="status">
+            <h3>Application Not Approved</h3>
+            <p>
+                Your doctor application was not approved.
+                Please contact the administrator for further information.
+            </p>
+        </div>
+
+    {% else %}
+
+        <div class="status verified">
+            <h3>Account Verified</h3>
+            <p>Your doctor account has been approved.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>My Patients</h3>
+                <p>View patients who have authorized you to access their records.</p>
+                <a href="#" class="button">View Patients</a>
+            </div>
+
+            <div class="card">
+                <h3>Assessment Results</h3>
+                <p>Review available patient classification results.</p>
+                <a href="#" class="button">View Results</a>
+            </div>
+
+            <div class="card">
+                <h3>Patient Explanations</h3>
+                <p>Review available model explanations and clinical feature contributions.</p>
+                <a href="#" class="button">View Explanations</a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('auth.logout') }}" class="button logout">
+        Logout
+    </a>
+
+</main>
+
+</body>
+</html>

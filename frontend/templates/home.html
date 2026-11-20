@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="GlycoLens AI – multimodal AI-assisted diabetes risk assessment combining structured clinical data and clinical text." />
+    <title>GlycoLens AI | Multimodal Intelligence for Diabetes Risk Assessment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+    <div class="container nav-inner">
+        <a class="brand" href="#home" aria-label="GlycoLens AI home">
+            <span class="brand-mark"><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i></span>
+            <span class="brand-text" id="brandText" aria-label="GlycoLens AI"><span class="b1">Glyco</span><span class="b2">Lens</span> <span class="b3">AI</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+            <a href="#technology" class="nav-link">Technology</a>
+            <a href="#team" class="nav-link">Team</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/auth/login" class="btn btn-primary btn-sm"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Login</a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="offcanvas" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i> <span>Menu</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Offcanvas menu (mobile / tablet) -->
+<div class="overlay" id="overlay"></div>
+<aside class="offcanvas" id="offcanvas" aria-hidden="true" aria-label="Menu">
+    <div class="offcanvas-head">
+        <span>Menu</span>
+        <button type="button" class="close-btn" id="closeBtn" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul>
+        <li><a class="menu-item" href="#home"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a class="menu-item" href="#about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+        <li><a class="menu-item" href="#features"><i class="fa-solid fa-layer-group"></i> Features</a></li>
+        <li><a class="menu-item" href="#how-it-works"><i class="fa-solid fa-diagram-project"></i> How It Works</a></li>
+        <li><a class="menu-item" href="#technology"><i class="fa-solid fa-microchip"></i> Technology</a></li>
+        <li><a class="menu-item" href="#roles"><i class="fa-solid fa-users-gear"></i> User Roles</a></li>
+        <li><a class="menu-item" href="#team"><i class="fa-solid fa-people-group"></i> Team</a></li>
+        <li><a class="menu-item menu-login" href="/auth/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+    </ul>
+</aside>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+        <div class="hero-copy reveal">
+            <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Multimodal Healthcare AI</span>
+            <h1>Glyco<span>Lens</span> AI</h1>
+            <h2 class="hero-sub">Multimodal Intelligence for Diabetes Risk Assessment</h2>
+            <p>
+                GlycoLens AI brings structured clinical data and unstructured clinical notes together
+                in a single AI-assisted assessment, helping surface diabetes risk with explanations you can review.
+            </p>
+            <div class="hero-cta">
+                <a href="/auth/login" class="btn btn-primary btn-lg">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+            </div>
+            <p class="hero-note"><i class="fa-solid fa-shield-heart"></i> AI-assisted risk assessment – not a substitute for professional medical diagnosis.</p>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+            <svg viewBox="0 0 460 420" class="hero-svg" xmlns="http://www.w3.org/2000/svg" role="img">
+                <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#14c8b8"/><stop offset="1" stop-color="#3b82f6"/>
+                    </linearGradient>
+                </defs>
+                <!-- connecting lines -->
+                <g stroke="url(#g1)" stroke-width="2" fill="none" class="flow-lines">
+                    <path d="M110 90 C 200 90, 200 210, 270 210"/>
+                    <path d="M110 330 C 200 330, 200 210, 270 210"/>
+                    <path d="M330 210 L 390 210"/>
+                </g>
+                <!-- structured node -->
+                <g class="float f1">
+                    <rect x="20" y="50" width="150" height="80" rx="16" fill="#102a43" stroke="#14c8b8" stroke-opacity=".5"/>
+                    <text x="95" y="86" text-anchor="middle" fill="#14c8b8" font-size="13" font-weight="700" font-family="Montserrat">STRUCTURED</text>
+                    <text x="95" y="108" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="Inter">Clinical data</text>
+                </g>
+                <!-- text node -->
+                <g class="float f2">
+                    <rect x="20" y="290" width="150" height="80" rx="16" fill="#102a43" stroke="#3b82f6" stroke-opacity=".6"/>
+                    <text x="95" y="326" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700" font-family="Montserrat">CLINICAL TEXT</text>
+                    <text x="95" y="348" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="Inter">Notes &amp; reports</text>
+                </g>
+                <!-- fusion -->
+                <g class="pulse-node">
+                    <circle cx="300" cy="210" r="42" fill="url(#g1)"/>
+                    <circle cx="300" cy="210" r="56" fill="none" stroke="#14c8b8" stroke-opacity=".35"/>
+                    <text x="300" y="206" text-anchor="middle" fill="#06202b" font-size="11" font-weight="800" font-family="Montserrat">ATTENTION</text>
+                    <text x="300" y="222" text-anchor="middle" fill="#06202b" font-size="11" font-weight="800" font-family="Montserrat">FUSION</text>
+                </g>
+                <!-- output -->
+                <g>
+                    <circle cx="410" cy="210" r="22" fill="#102a43" stroke="#14c8b8"/>
+                    <text x="410" y="215" text-anchor="middle" fill="#14c8b8" font-size="16" font-family="Font Awesome 6 Free" font-weight="900">&#xf0f1;</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll to About"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-head reveal">
+            <h2 class="section-title">About GlycoLens AI</h2>
+            <p class="section-sub">An AI-assisted application for diabetes risk assessment from multiple kinds of clinical information.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <h3>What is GlycoLens AI?</h3>
+                <p>GlycoLens AI is a multimodal healthcare AI application. It combines two trained machine learning components to generate a diabetes risk assessment from both structured clinical information and free-text clinical notes.</p>
+
+                <h3>Why multimodal?</h3>
+                <p>Clinical records rarely live in one format. Measurements and coded values tell one part of the story; written notes capture context that numbers alone do not. Using both lets the model consider a broader picture than either source on its own.</p>
+
+                <h3>Our objective</h3>
+                <p>To provide an understandable, explainable, AI-assisted risk assessment that supports users and clinicians. GlycoLens AI is a decision-support tool and does not replace professional medical diagnosis.</p>
+            </div>
+
+            <div class="about-cards">
+                <article class="mini-card reveal">
+                    <div class="mini-icon teal"><i class="fa-solid fa-table-list"></i></div>
+                    <div>
+                        <h4>Structured clinical information</h4>
+                        <p>Organised clinical data is processed by a dedicated structured data encoder.</p>
+                    </div>
+                </article>
+                <article class="mini-card reveal">
+                    <div class="mini-icon blue"><i class="fa-solid fa-file-medical"></i></div>
+                    <div>
+                        <h4>Unstructured clinical notes</h4>
+                        <p>Free-text clinical content is interpreted with a PubMedBERT-based attention model.</p>
+                    </div>
+                </article>
+                <article class="mini-card reveal">
+                    <div class="mini-icon violet"><i class="fa-solid fa-code-merge"></i></div>
+                    <div>
+                        <h4>One combined assessment</h4>
+                        <p>Attention-based fusion merges both sources into a single multimodal prediction.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section section-alt" id="features">
+    <div class="container">
+        <div class="section-head reveal">
+            <h2 class="section-title">Key Features</h2>
+            <p class="section-sub">What GlycoLens AI offers across its assessment workflow.</p>
+        </div>
+
+        <div class="card-grid">
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>Multimodal Risk Assessment</h3>
+                <p>Generates a diabetes risk assessment from structured and textual clinical inputs together.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-table-cells"></i></div>
+                <h3>Structured Data Processing</h3>
+                <p>A structured data encoder processes clinical information supplied in organised form.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-file-lines"></i></div>
+                <h3>Clinical Text Analysis</h3>
+                <p>A PubMedBERT-based attention model analyses unstructured clinical text.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+                <h3>Attention-Based Fusion</h3>
+                <p>Combines the representations from both modalities to produce a multimodal prediction.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3>Explainable AI</h3>
+                <p>Presents explanatory information alongside the result so predictions can be reviewed.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <h3>Prediction History</h3>
+                <p>User-specific functionality, including access to your own prediction history.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                <h3>Doctor Workflows</h3>
+                <p>A dedicated experience for doctors to work with assessment information.</p>
+            </article>
+            <article class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-user-shield"></i></div>
+                <h3>Administrator Workflows</h3>
+                <p>Administrative tools for managing the application.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section" id="how-it-works">
+    <div class="container">
+        <div class="section-head reveal">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">From clinical input to an explained risk assessment in six steps.</p>
+        </div>
+
+        <ol class="steps">
+            <li class="step reveal">
+                <span class="step-num">1</span>
+                <div class="step-icon"><i class="fa-solid fa-notes-medical"></i></div>
+                <h3>Clinical Information</h3>
+                <p>Structured clinical data and clinical text are provided.</p>
+            </li>
+            <li class="step reveal">
+                <span class="step-num">2</span>
+                <div class="step-icon"><i class="fa-solid fa-table-list"></i></div>
+                <h3>Structured Encoder</h3>
+                <p>Structured information is processed by the structured data encoder.</p>
+            </li>
+            <li class="step reveal">
+                <span class="step-num">3</span>
+                <div class="step-icon"><i class="fa-solid fa-file-waveform"></i></div>
+                <h3>PubMedBERT Model</h3>
+                <p>Clinical text is processed by the PubMedBERT-based attention model.</p>
+            </li>
+            <li class="step reveal">
+                <span class="step-num">4</span>
+                <div class="step-icon"><i class="fa-solid fa-code-merge"></i></div>
+                <h3>Attention Fusion</h3>
+                <p>Attention-based fusion combines the two modalities.</p>
+            </li>
+            <li class="step reveal">
+                <span class="step-num">5</span>
+                <div class="step-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <h3>Risk Assessment</h3>
+                <p>The system produces a diabetes risk assessment.</p>
+            </li>
+            <li class="step reveal">
+                <span class="step-num">6</span>
+                <div class="step-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>Explanation</h3>
+                <p>Relevant explanatory information is presented with the result.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ================= TECHNOLOGY ================= -->
+<section class="section section-dark" id="technology">
+    <div class="container">
+        <div class="section-head reveal">
+            <h2 class="section-title">Multimodal AI Technology</h2>
+            <p class="section-sub">The technical foundation behind GlycoLens AI.</p>
+        </div>
+
+        <div class="tech-diagram reveal" aria-label="Architecture overview">
+            <div class="tech-col">
+                <div class="tech-node t-teal"><i class="fa-solid fa-table-list"></i><strong>Structured Data Encoder</strong><span>Clinical tabular input</span></div>
+                <div class="tech-node t-blue"><i class="fa-solid fa-file-medical"></i><strong>PubMedBERT-based Text Model</strong><span>Clinical text input</span></div>
+            </div>
+            <div class="tech-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="tech-col">
+                <div class="tech-node t-violet tall"><i class="fa-solid fa-circle-nodes"></i><strong>Attention-Based Fusion</strong><span>Combines both modalities</span></div>
+            </div>
+            <div class="tech-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="tech-col">
+                <div class="tech-node t-green"><i class="fa-solid fa-gauge-high"></i><strong>Risk Assessment</strong><span>Multimodal prediction</span></div>
+                <div class="tech-node t-amber"><i class="fa-solid fa-lightbulb"></i><strong>Explainable AI</strong><span>Explanatory information</span></div>
+            </div>
+        </div>
+
+        <div class="tech-grid">
+            <article class="tech-card reveal">
+                <h3><i class="fa-solid fa-table-list"></i> Structured Data Encoder</h3>
+                <p>A trained component dedicated to representing structured clinical information for the model.</p>
+            </article>
+            <article class="tech-card reveal">
+                <h3><i class="fa-solid fa-language"></i> PubMedBERT-based Text Processing</h3>
+                <p>An attention model built on PubMedBERT, a language model associated with biomedical text, to interpret clinical notes.</p>
+            </article>
+            <article class="tech-card reveal">
+                <h3><i class="fa-solid fa-circle-nodes"></i> Attention-Based Fusion</h3>
+                <p>Weights and combines information from both modalities to form one multimodal prediction.</p>
+            </article>
+            <article class="tech-card reveal">
+                <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Explainable AI</h3>
+                <p>Explanatory components help users understand the information behind a result.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ROLES ================= -->
+<section class="section" id="roles">
+    <div class="container">
+        <div class="section-head reveal">
+            <h2 class="section-title">Built for Three Roles</h2>
+            <p class="section-sub">Each role has its own access within the application.</p>
+        </div>
+
+        <div class="role-grid">
+            <article class="role reveal">
+                <div class="role-icon"><i class="fa-solid fa-user"></i></div>
+                <h3>Users</h3>
+                <p>Access the assessment functionality and their relevant prediction information.</p>
+            </article>
+            <article class="role reveal">
+                <div class="role-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                <h3>Doctors</h3>
+                <p>Access relevant patient and assessment workflows.</p>
+            </article>
+            <article class="role reveal">
+                <div class="role-icon"><i class="fa-solid fa-user-gear"></i></div>
+                <h3>Administrators</h3>
+                <p>Manage the application's administrative functions.</p>
+            </article>
+        </div>
+
+        <div class="cta-band reveal">
+            <div>
+                <h3>Ready to explore GlycoLens AI?</h3>
+                <p>Sign in to access your dashboard.</p>
+            </div>
+            <a href="/auth/login" class="btn btn-primary btn-lg">Login <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="section section-alt" id="team">
+    <div class="container">
+        <div class="section-head reveal">
+            <h2 class="section-title">Meet the Team</h2>
+            <p class="section-sub">The people behind GlycoLens AI.</p>
+        </div>
+
+        <div class="team-grid">
+            {% for i in range(1, 5) %}
+            <article class="member reveal">
+                <div class="avatar">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <!-- Replace by adding frontend/static/images/team/member{{ i }}.jpg -->
+                    <img src="{{ url_for('static', filename='images/team/member' ~ i ~ '.jpg') }}" alt="Team Member {{ i }}" loading="lazy" data-team-photo />
+                </div>
+                <h3>Team Member Name {{ i }}</h3>
+                <p class="role-text">Role / Designation</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div>
+            <a class="brand" href="#home" aria-label="GlycoLens AI home">
+                <span class="brand-mark"><i class="fa-solid fa-eye-dropper" aria-hidden="true"></i></span>
+                <span class="brand-text"><span class="b1">Glyco</span><span class="b2">Lens</span> <span class="b3">AI</span></span>
+            </a>
+            <p class="footer-desc">Multimodal intelligence for AI-assisted diabetes risk assessment. Not a substitute for professional medical diagnosis.</p>
+        </div>
+        <div>
+            <h4>Explore</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#team">Team</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Access</h4>
+            <ul>
+                <li><a href="/auth/login">Login</a></li>
+                <li><a href="#roles">User Roles</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">&copy; <span id="year">2026</span> GlycoLens AI. All rights reserved.</div>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

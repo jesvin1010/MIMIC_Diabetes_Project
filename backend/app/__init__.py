@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 
 from config.config import Config
 from app.extensions import db, login_manager, migrate
@@ -64,11 +64,7 @@ def create_app():
     # Homepage
     @app.route("/")
     def home():
-        return jsonify({
-            "application": "MIMIC Diabetes Diagnosis System",
-            "status": "running",
-            "message": "Backend is working successfully!"
-        })
+       return render_template("home.html")
 
     # Health check
     @app.route("/health")

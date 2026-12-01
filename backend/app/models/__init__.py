@@ -39,6 +39,12 @@ class User(UserMixin, db.Model):
         cascade="all, delete-orphan"
     )
 
+    uploaded_documents = db.relationship(
+        "UploadedDocument",
+        back_populates="patient",
+        cascade="all, delete-orphan"
+    )
+
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
@@ -54,6 +60,7 @@ class PatientProfile(db.Model):
     __tablename__ = "patient_profiles"
 
     id = db.Column(db.Integer, primary_key=True)
+
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id", ondelete="CASCADE"),
@@ -74,6 +81,7 @@ class DoctorProfile(db.Model):
     __tablename__ = "doctor_profiles"
 
     id = db.Column(db.Integer, primary_key=True)
+
     user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id", ondelete="CASCADE"),
@@ -131,6 +139,67 @@ class DoctorPatientAccess(db.Model):
             "patient_id",
             name="unique_doctor_patient"
         ),
+    )
+
+
+
+class UploadedDocument(db.Model):
+    __tablename__ = "uploaded_documents"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    patient_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+
+    original_filename = db.Column(db.String(255), nullable=False)
+    stored_filename = db.Column(db.String(255), unique=True, nullable=False)
+
+    file_extension = db.Column(db.String(10), nullable=False)
+    file_size_bytes = db.Column(db.BigInteger, nullable=False)
+    mime_type = db.Column(db.String(150), nullable=True)
+
+    # Original document upload status
+    document_status = db.Column(
+        db.String(20),
+        nullable=False,
+        default="uploaded"
+    )
+
+    # Text extraction tracking
+    extraction_status = db.Column(
+        db.String(20),
+        nullable=False,
+        default="pending"
+    )
+
+    extracted_text_filename = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    extraction_error = db.Column(
+        db.String(255),
+        nullable=True
+    )
+
+    extracted_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=True
+    )
+
+    uploaded_at = db.Column(
+        db.DateTime(timezone=True),
+        default=current_time,
+        nullable=False
+    )
+
+    patient = db.relationship(
+        "User",
+        back_populates="uploaded_documents"
     )
 
 

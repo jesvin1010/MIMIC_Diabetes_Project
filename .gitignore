@@ -35,3 +35,6 @@ artifacts/multimodal/workers/worker_config.json
 
 # Generated visualizations
 artifacts/multimodal/visualizations/
+
+# Private patient-uploaded medical documents
+/uploads/

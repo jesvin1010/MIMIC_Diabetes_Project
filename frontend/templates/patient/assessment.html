@@ -1,194 +1,542 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>New Assessment | MIMIC Diabetes</title>
+    <title>New Assessment | GlycoLens AI</title>
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
+            background: #f5f8fc;
             color: #1e293b;
+            min-height: 100vh;
         }
 
         header {
-            background: #173b65;
-            color: white;
-            padding: 22px 40px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eaf1;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #176b87;
+            font-size: 23px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #176b87;
         }
 
         main {
-            max-width: 1050px;
-            margin: 35px auto;
+            max-width: 900px;
+            margin: 55px auto;
             padding: 0 20px;
         }
 
-        .card {
-            background: white;
-            padding: 26px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #00000010;
-            margin-bottom: 22px;
+        .heading {
+            margin-bottom: 30px;
         }
 
-        h1, h3 {
-            color: #173b65;
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #163b50;
         }
 
-        p {
+        .heading p {
             color: #64748b;
+            line-height: 1.6;
+        }
+
+        .upload-card,
+        .clinical-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .upload-area {
+            display: block;
+            border: 2px dashed #9bbdca;
+            border-radius: 12px;
+            padding: 45px 20px;
+            text-align: center;
+            background: #f8fbfd;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: #176b87;
+            background: #edf7fa;
+        }
+
+        .upload-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            color: #163b50;
+            margin-bottom: 9px;
+        }
+
+        .upload-area p {
+            color: #64748b;
+            font-size: 14px;
             line-height: 1.7;
         }
 
-        .status {
+        .browse-button {
             display: inline-block;
-            padding: 7px 12px;
-            border-radius: 5px;
-            background: #dbeafe;
-            color: #1d4ed8;
+            margin-top: 18px;
+            background: #176b87;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .section-title {
+            margin: 27px 0 15px;
+            font-size: 16px;
+            color: #163b50;
+        }
+
+        #fileList,
+        .uploaded-list ul {
+            list-style: none;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 13px;
+            margin-bottom: 9px;
+            border: 1px solid #e5eaf1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .file-name {
+            overflow-wrap: anywhere;
+            color: #334155;
+        }
+
+        .remove-button {
+            border: none;
+            background: transparent;
+            color: #dc4444;
+            cursor: pointer;
             font-size: 13px;
-            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .remove-button:hover {
+            text-decoration: underline;
+        }
+
+        .file-info {
+            margin-top: 12px;
+            color: #64748b;
+            font-size: 13px;
         }
 
         .notice {
-            background: #fffbeb;
-            border-left: 4px solid #d97706;
+            background: #eff6ff;
+            border-left: 4px solid #3985bb;
             padding: 15px;
+            margin-top: 25px;
             border-radius: 5px;
-            color: #92400e;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
-
-        .data-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-        }
-
-        .data-item {
-            background: #f8fafc;
-            padding: 14px;
-            border-radius: 7px;
-        }
-
-        .data-item strong {
-            display: block;
-            color: #173b65;
+            color: #36566f;
             font-size: 13px;
-            margin-bottom: 7px;
-            text-transform: capitalize;
+            line-height: 1.6;
         }
 
-        .data-item span {
-            color: #475569;
-            overflow-wrap: anywhere;
-        }
-
-        .note {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 18px;
-            border-radius: 7px;
-            line-height: 1.7;
-            color: #475569;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 12px 18px;
-            margin-top: 12px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
+        .upload-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
             border: none;
-            cursor: pointer;
+            border-radius: 8px;
+            background: #176b87;
+            color: white;
             font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
-        .button:hover {
-            background: #1d4ed8;
+        .upload-button:hover,
+        .extract-button:hover {
+            background: #12566d;
         }
 
-        .button:disabled {
+        .upload-button:disabled,
+        .extract-button:disabled {
             background: #94a3b8;
             cursor: not-allowed;
         }
 
-        .secondary {
-            background: #64748b;
+        #statusMessage {
+            display: none;
+            padding: 13px;
+            margin-top: 18px;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
-        .message {
-            padding: 15px;
-            border-radius: 6px;
-            margin: 15px 0;
+        #statusMessage.success {
+            display: block;
+            background: #ecfdf3;
+            color: #167044;
+        }
+
+        #statusMessage.error {
+            display: block;
+            background: #fef2f2;
+            color: #b42318;
+        }
+
+        #statusMessage.info {
+            display: block;
             background: #eff6ff;
-            color: #1e40af;
+            color: #245b87;
+        }
+
+        .uploaded-list {
+            margin-top: 30px;
+        }
+
+        .uploaded-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #e5eaf1;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #475569;
             line-height: 1.6;
         }
 
-        .error {
-            background: #fef2f2;
-            color: #b91c1c;
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .result-positive {
-            color: #b45309;
-            font-size: 24px;
-            font-weight: bold;
+        .document-name {
+            font-weight: 600;
+            color: #334155;
+            overflow-wrap: anywhere;
         }
 
-        .result-negative {
-            color: #15803d;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .result-detail {
+        .document-status {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #f1f5f9;
             color: #475569;
-            line-height: 1.8;
         }
 
-        .attention-item {
-            margin: 18px 0;
+        .status-extracted {
+            background: #ecfdf3;
+            color: #167044;
         }
 
-        .bar {
-            height: 11px;
-            background: #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-top: 8px;
+        .status-processing {
+            background: #eff6ff;
+            color: #245b87;
         }
 
-        .bar-fill {
-            height: 100%;
-            background: #2563eb;
+        .status-failed,
+        .status-needs-ocr {
+            background: #fef2f2;
+            color: #b42318;
         }
 
-        .hidden {
-            display: none;
+        .status-pending {
+            background: #fff7ed;
+            color: #9a5412;
         }
 
-        footer {
-            text-align: center;
-            padding: 25px;
+        .document-details {
+            margin-top: 10px;
+            font-size: 12px;
             color: #64748b;
+        }
+
+        .document-error {
+            margin-top: 8px;
+            color: #b42318;
+            font-size: 12px;
+        }
+
+        .extract-button {
+            margin-top: 12px;
+            padding: 8px 13px;
+            background: #176b87;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .empty-message {
+            color: #64748b;
+            font-size: 14px;
+            padding: 12px 0;
+        }
+
+        /* Clinical information section */
+
+        .clinical-card {
+            margin-top: 25px;
+        }
+
+        .clinical-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .clinical-heading h2 {
+            font-size: 21px;
+            color: #163b50;
+        }
+
+        .clinical-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .clinical-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            background: #f0f7fa;
+            border: 1px solid #dcecf1;
+            border-radius: 8px;
+            padding: 12px 16px;
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .summary-item span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .summary-item strong {
+            color: #176b87;
+            font-size: 20px;
+        }
+
+        .clinical-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .clinical-table th {
+            background: #f1f6f9;
+            color: #334155;
+            text-align: left;
+            padding: 12px;
+            white-space: nowrap;
+        }
+
+        .clinical-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #e5eaf1;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .clinical-table td:first-child {
+            font-weight: 600;
+            color: #163b50;
+            white-space: nowrap;
+        }
+
+        .clinical-value {
+            color: #176b87;
+            font-weight: 700;
+        }
+
+        .value-detail {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .candidate-index {
+            margin-top: 4px;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .source-text {
+            color: #64748b;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+            min-width: 180px;
+        }
+
+        .clinical-warning {
+            background: #fff7ed;
+            border-left: 4px solid #e69a39;
+            padding: 13px;
+            border-radius: 5px;
+            color: #89551c;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .clinical-note {
+            margin-top: 18px;
+            padding: 13px;
+            background: #eff6ff;
+            border-radius: 7px;
+            color: #36566f;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .document-result-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #163b50;
+            margin: 20px 0 12px;
+        }
+
+        /* One result block per uploaded document */
+
+        .document-result {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .document-result:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .document-result .document-result-title {
+            margin: 0;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-meta {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .empty-result {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
         }
 
         @media (max-width: 600px) {
             header {
+                padding: 16px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            main {
+                margin-top: 35px;
+            }
+
+            .upload-card,
+            .clinical-card {
                 padding: 20px;
+            }
+
+            .document-result {
+                padding: 14px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .clinical-heading h2 {
+                font-size: 19px;
             }
         }
     </style>
@@ -197,381 +545,1390 @@
 <body>
 
 <header>
-    <h2>MIMIC Diabetes Diagnosis System</h2>
-    <p>New Assessment</p>
+    <a href="/" class="brand">GlycoLens AI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{{ url_for('patient.history') }}">Assessment History</a>
+        <a href="{{ url_for('patient.profile') }}">Profile</a>
+    </nav>
 </header>
 
 <main>
 
-    <h1>Multimodal Diabetes Assessment</h1>
-
-    <p>
-        Review the prepared demonstration record before generating
-        a classification output.
-    </p>
-
-    <div class="notice">
-        <strong>Demonstration mode:</strong>
-        This record contains synthetic structured data and a
-        fabricated clinical note. It is not an actual patient record.
-        Its prediction is for software demonstration only.
-    </div>
-
-    <div class="card">
-
-        <span class="status">Synthetic demonstration record</span>
-
-        <h3 id="record-name">Loading record...</h3>
-
-        <p id="record-id"></p>
-
-        <div id="loading-message" class="message">
-            Retrieving demonstration record...
-        </div>
-
-        <div id="error-message" class="message error hidden"></div>
-
-    </div>
-
-    <div id="record-content" class="hidden">
-
-        <div class="card">
-
-            <h3>Structured Clinical Data</h3>
-
-            <p>
-                The following 24 structured features are prepared
-                for the structured-data encoder.
-            </p>
-
-            <div id="structured-data" class="data-grid"></div>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Clinical Note</h3>
-
-            <div id="clinical-note" class="note"></div>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Generate Prediction</h3>
-
-            <p>
-                The structured encoder, PubMedBERT text encoder
-                and attention-fusion model will process these inputs.
-            </p>
-
-            <button
-                id="predict-button"
-                class="button"
-                disabled
-                type="button"
-            >
-                Generate Prediction
-            </button>
-
-            <div id="prediction-message" class="message hidden"></div>
-
-        </div>
-
-    </div>
-
-    <div id="result-card" class="card hidden">
-
-        <h3>Prediction Result</h3>
-
-        <div id="predicted-label"></div>
-
-        <p id="probability" class="result-detail"></p>
-
-        <p id="threshold" class="result-detail"></p>
-
-        <p id="prediction-id" class="result-detail"></p>
-
-        <h3>Model Attention Weights</h3>
+    <section class="heading">
+        <h1>New Patient Assessment</h1>
 
         <p>
-            These weights represent the relative contribution of
-            the two modalities within the attention-fusion model.
-            They are not causal or clinical explanations.
+            Upload your medical records to begin your diabetes risk
+            assessment. Your documents will be associated with your
+            patient account.
+        </p>
+    </section>
+
+    <section class="upload-card">
+
+        <form id="uploadForm">
+
+            <label for="fileInput" class="upload-area" id="uploadArea">
+
+                <div class="upload-icon">📄</div>
+
+                <h3>Select your medical documents</h3>
+
+                <p>
+                    Drag and drop your files here or browse your device.
+                </p>
+
+                <p>
+                    Supported formats: PDF, DOCX, CSV, XLSX and TXT
+                </p>
+
+                <span class="browse-button">Browse Files</span>
+
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                name="documents"
+                accept=".pdf,.docx,.csv,.xlsx,.txt"
+                multiple
+            >
+
+            <h3 class="section-title">Selected Documents</h3>
+
+            <ul id="fileList"></ul>
+
+            <p class="file-info" id="fileInfo">
+                No files selected.
+            </p>
+
+            <div class="notice">
+                <strong>Privacy and security:</strong>
+
+                Uploaded documents are stored privately and linked to
+                your patient account.
+
+                <br><br>
+
+                The current upload limit is 16 MB per request.
+                Supported extraction formats are currently PDF and TXT.
+                Other accepted formats will be processed after their
+                extraction support is implemented.
+            </div>
+
+            <button
+                type="submit"
+                class="upload-button"
+                id="uploadButton"
+                disabled
+            >
+                Upload Documents
+            </button>
+
+            <div
+                id="statusMessage"
+                role="status"
+                aria-live="polite">
+            </div>
+
+        </form>
+
+        <section class="uploaded-list" id="uploadedSection" hidden>
+
+            <h3 class="section-title">Your Uploaded Documents</h3>
+
+            <ul id="uploadedList"></ul>
+
+        </section>
+
+    </section>
+
+    <!-- Extracted clinical information -->
+
+    <section class="clinical-card" id="clinicalSection" hidden>
+
+        <div class="clinical-heading">
+            <h2>Extracted Clinical Information</h2>
+            <span class="document-status status-extracted">
+                Extraction results
+            </span>
+        </div>
+
+        <p class="clinical-subtitle" id="clinicalDocumentName">
+            Clinical information identified from your uploaded documents.
         </p>
 
-        <div id="attention-results"></div>
+        <div id="clinicalWarning" class="clinical-warning">
+            <strong>Not clinically verified:</strong>
+            The values below are candidate values identified
+            automatically from your documents. They may be incomplete
+            or incorrect and have not been reviewed by a clinician.
+            Please check each value against its source text before it
+            is used for an assessment.
+        </div>
 
-        <p id="model-name" class="result-detail"></p>
+        <div id="clinicalResultsContainer"></div>
 
-        <a
-            href="{{ url_for('patient.history') }}"
-            class="button"
-        >
-            View Prediction History
-        </a>
+        <div class="clinical-note">
+            <strong>Please note:</strong>
+            Extracted values are shown for this page session only and
+            are not stored yet. If you refresh the page, they will no
+            longer be displayed. Use "Re-run Extraction" on a document
+            to view its values again.
+        </div>
 
-    </div>
-
-    <a
-        href="{{ url_for('auth.patient_dashboard') }}"
-        class="button secondary"
-    >
-        Back to Dashboard
-    </a>
+    </section>
 
 </main>
 
-<footer>
-    MIMIC Diabetes Diagnosis System
-</footer>
-
-
 <script>
 
-    const loadingMessage = document.getElementById("loading-message");
-    const errorMessage = document.getElementById("error-message");
-    const recordContent = document.getElementById("record-content");
-    const predictButton = document.getElementById("predict-button");
-    const predictionMessage = document.getElementById("prediction-message");
-    const resultCard = document.getElementById("result-card");
+    const fileInput = document.getElementById("fileInput");
+    const uploadArea = document.getElementById("uploadArea");
+    const fileList = document.getElementById("fileList");
+    const fileInfo = document.getElementById("fileInfo");
+    const uploadForm = document.getElementById("uploadForm");
+    const uploadButton = document.getElementById("uploadButton");
+    const statusMessage = document.getElementById("statusMessage");
 
-    let demoRecord = null;
+    const uploadedSection = document.getElementById("uploadedSection");
+    const uploadedList = document.getElementById("uploadedList");
+
+    const clinicalSection = document.getElementById("clinicalSection");
+    const clinicalDocumentName = document.getElementById("clinicalDocumentName");
+    const clinicalResultsContainer = document.getElementById("clinicalResultsContainer");
+
+    const MAX_REQUEST_SIZE = 16 * 1024 * 1024;
+
+    const ALLOWED_EXTENSIONS = [
+        "pdf",
+        "docx",
+        "csv",
+        "xlsx",
+        "txt"
+    ];
+
+    const EXTRACTABLE_EXTENSIONS = ["pdf", "txt"];
+
+    const FIELD_LABELS = {
+        age: "Age",
+        gender: "Gender",
+        bmi: "BMI",
+        glucose: "Blood Glucose",
+        hba1c: "HbA1c",
+        blood_pressure: "Blood Pressure",
+        weight: "Weight"
+    };
+
+    const FIELD_ORDER = Object.keys(FIELD_LABELS);
+
+    let selectedFiles = [];
+    let extractionInProgress = false;
+
+    // Extraction results for the current page session, keyed by
+    // document id. Each document keeps its own entry, so processing
+    // one document never overwrites another document's results.
+    const extractionResults = new Map();
 
 
-    function displayStructuredData(data) {
+    // --------------------------------------------------
+    // Format file size
+    // --------------------------------------------------
 
-        const container = document.getElementById("structured-data");
+    function formatSize(bytes) {
 
-        container.replaceChildren();
+        if (bytes < 1024) {
+            return bytes + " B";
+        }
 
-        Object.entries(data).forEach(([key, value]) => {
+        if (bytes < 1024 * 1024) {
+            return (bytes / 1024).toFixed(1) + " KB";
+        }
 
-            const item = document.createElement("div");
-            item.className = "data-item";
-
-            const label = document.createElement("strong");
-            label.textContent = key.replaceAll("_", " ");
-
-            const content = document.createElement("span");
-            content.textContent =
-                value === null ? "Missing" : String(value);
-
-            item.appendChild(label);
-            item.appendChild(content);
-
-            container.appendChild(item);
-
-        });
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
     }
 
 
-    async function loadDemoRecord() {
+    // --------------------------------------------------
+    // Display status messages
+    // --------------------------------------------------
+
+    function showMessage(message, type) {
+
+        statusMessage.textContent = message;
+        statusMessage.className = type;
+    }
+
+
+    // --------------------------------------------------
+    // Validate selected files
+    // --------------------------------------------------
+
+    function validateFiles(files) {
+
+        for (const file of files) {
+
+            const extension = file.name.split(".").pop().toLowerCase();
+
+            if (!ALLOWED_EXTENSIONS.includes(extension)) {
+                return `Unsupported file type: ${file.name}`;
+            }
+
+            if (file.size === 0) {
+                return `${file.name} is empty.`;
+            }
+        }
+
+        const totalSize = files.reduce(
+            (total, file) => total + file.size,
+            0
+        );
+
+        if (totalSize > MAX_REQUEST_SIZE) {
+            return "The combined file size exceeds the 16 MB request limit.";
+        }
+
+        return null;
+    }
+
+
+    // --------------------------------------------------
+    // Display selected files
+    // --------------------------------------------------
+
+    function renderFiles() {
+
+        fileList.replaceChildren();
+
+        selectedFiles.forEach((file, index) => {
+
+            const item = document.createElement("li");
+            item.className = "file-item";
+
+            const details = document.createElement("span");
+            details.className = "file-name";
+
+            details.textContent =
+                `${file.name} (${formatSize(file.size)})`;
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+            removeButton.className = "remove-button";
+            removeButton.textContent = "Remove";
+
+            removeButton.addEventListener("click", () => {
+
+                selectedFiles.splice(index, 1);
+
+                renderFiles();
+            });
+
+            item.append(details, removeButton);
+
+            fileList.appendChild(item);
+
+        });
+
+        const totalSize = selectedFiles.reduce(
+            (total, file) => total + file.size,
+            0
+        );
+
+        fileInfo.textContent = selectedFiles.length
+            ? `${selectedFiles.length} file(s) selected · ${formatSize(totalSize)}`
+            : "No files selected.";
+
+        uploadButton.disabled =
+            selectedFiles.length === 0 || extractionInProgress;
+    }
+
+
+    // --------------------------------------------------
+    // Handle file selection
+    // --------------------------------------------------
+
+    fileInput.addEventListener("change", () => {
+
+        const incomingFiles = Array.from(fileInput.files);
+
+        const combinedFiles = [...selectedFiles, ...incomingFiles];
+
+        const error = validateFiles(combinedFiles);
+
+        if (error) {
+
+            showMessage(error, "error");
+
+            fileInput.value = "";
+
+            return;
+        }
+
+        selectedFiles = combinedFiles;
+
+        fileInput.value = "";
+
+        statusMessage.className = "";
+        statusMessage.textContent = "";
+
+        renderFiles();
+
+    });
+
+
+    // --------------------------------------------------
+    // Drag and drop
+    // --------------------------------------------------
+
+    uploadArea.addEventListener("dragover", (event) => {
+
+        event.preventDefault();
+
+        uploadArea.classList.add("dragover");
+
+    });
+
+
+    uploadArea.addEventListener("dragleave", () => {
+
+        uploadArea.classList.remove("dragover");
+
+    });
+
+
+    uploadArea.addEventListener("drop", (event) => {
+
+        event.preventDefault();
+
+        uploadArea.classList.remove("dragover");
+
+        const incomingFiles = Array.from(event.dataTransfer.files);
+
+        const combinedFiles = [...selectedFiles, ...incomingFiles];
+
+        const error = validateFiles(combinedFiles);
+
+        if (error) {
+
+            showMessage(error, "error");
+
+            return;
+        }
+
+        selectedFiles = combinedFiles;
+
+        statusMessage.className = "";
+        statusMessage.textContent = "";
+
+        renderFiles();
+
+    });
+
+
+    // --------------------------------------------------
+    // Get extraction status presentation
+    // --------------------------------------------------
+
+    function getExtractionStatus(status) {
+
+        const statuses = {
+            pending: {
+                label: "Awaiting extraction",
+                className: "status-pending"
+            },
+
+            processing: {
+                label: "Processing...",
+                className: "status-processing"
+            },
+
+            extracted: {
+                label: "Text extracted",
+                className: "status-extracted"
+            },
+
+            failed: {
+                label: "Extraction failed",
+                className: "status-failed"
+            },
+
+            needs_ocr: {
+                label: "OCR required",
+                className: "status-needs-ocr"
+            }
+        };
+
+        return statuses[status] || {
+            label: status || "Unknown",
+            className: ""
+        };
+    }
+
+
+    // --------------------------------------------------
+    // Clinical value helpers
+    // --------------------------------------------------
+
+    function hasText(value) {
+
+        return (
+            value !== null &&
+            value !== undefined &&
+            String(value).trim() !== ""
+        );
+    }
+
+
+    // Returns blood pressure display strings, or null when the
+    // value is not a usable systolic/diastolic pair.
+
+    function getBloodPressureParts(value) {
+
+        if (
+            !value ||
+            typeof value !== "object" ||
+            !hasText(value.systolic) ||
+            !hasText(value.diastolic)
+        ) {
+            return null;
+        }
+
+        const unit = hasText(value.unit) ? ` ${value.unit}` : "";
+
+        return {
+            summary: `${value.systolic}/${value.diastolic}${unit}`,
+            detail:
+                `Systolic: ${value.systolic}${unit} · ` +
+                `Diastolic: ${value.diastolic}${unit}`
+        };
+    }
+
+
+    // Formats a single (non blood-pressure) clinical value as text.
+
+    function formatClinicalValue(field, item) {
+
+        const value = item.value;
+        const unit = item.unit;
+
+        if (!hasText(value) && typeof value !== "object") {
+            return "Value unavailable";
+        }
+
+        if (value !== null && typeof value === "object") {
+
+            const parts = Object.entries(value)
+                .map(([key, entry]) => `${key}: ${entry}`);
+
+            return parts.length ? parts.join(", ") : "Value unavailable";
+        }
+
+        const text = String(value).trim();
+
+        if (field === "gender") {
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        }
+
+        let formattedValue = text;
+
+        if (hasText(unit)) {
+            formattedValue += unit === "%" ? "%" : ` ${unit}`;
+        }
+
+        if (field === "age") {
+            formattedValue += " years";
+        }
+
+        return formattedValue;
+    }
+
+
+    // --------------------------------------------------
+    // Read candidates from the backend response
+    //
+    // Backend shape:
+    // clinical_information.fields_found = {
+    //     field_name: [ { value, unit, source_text }, ... ]
+    // }
+    //
+    // Returns null when the structure is missing or malformed,
+    // otherwise a list of { field, items } groups.
+    // --------------------------------------------------
+
+    function collectCandidates(clinicalData) {
+
+        if (!clinicalData || typeof clinicalData !== "object") {
+            return null;
+        }
+
+        const fields = clinicalData.fields_found;
+
+        if (
+            !fields ||
+            typeof fields !== "object" ||
+            Array.isArray(fields)
+        ) {
+            return null;
+        }
+
+        const available = Object.keys(fields);
+
+        const orderedNames = [
+            ...FIELD_ORDER.filter(name => available.includes(name)),
+            ...available.filter(name => !FIELD_ORDER.includes(name))
+        ];
+
+        const groups = [];
+
+        orderedNames.forEach(name => {
+
+            const rawItems = fields[name];
+
+            if (!Array.isArray(rawItems)) {
+                return;
+            }
+
+            const items = rawItems.filter(
+                item => item && typeof item === "object"
+            );
+
+            if (items.length > 0) {
+                groups.push({ field: name, items });
+            }
+
+        });
+
+        return groups;
+    }
+
+
+    // --------------------------------------------------
+    // Build DOM for one document's results (safe rendering:
+    // all document-derived text is set through textContent)
+    // --------------------------------------------------
+
+    function buildSummaryItem(label, value) {
+
+        const item = document.createElement("div");
+        item.className = "summary-item";
+
+        const labelElement = document.createElement("span");
+        labelElement.textContent = label;
+
+        const valueElement = document.createElement("strong");
+        valueElement.textContent = String(value);
+
+        item.append(labelElement, valueElement);
+
+        return item;
+    }
+
+
+    function buildValueCell(field, item) {
+
+        const cell = document.createElement("td");
+        cell.className = "clinical-value";
+
+        if (field === "blood_pressure") {
+
+            const parts = getBloodPressureParts(item.value);
+
+            if (parts) {
+
+                const summary = document.createElement("div");
+                summary.textContent = parts.summary;
+
+                const detail = document.createElement("div");
+                detail.className = "value-detail";
+                detail.textContent = parts.detail;
+
+                cell.append(summary, detail);
+
+                return cell;
+            }
+        }
+
+        cell.textContent = formatClinicalValue(field, item);
+
+        return cell;
+    }
+
+
+    function buildCandidatesTable(groups) {
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "clinical-table-wrapper";
+
+        const table = document.createElement("table");
+        table.className = "clinical-table";
+
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+
+        ["Clinical Field", "Extracted Value", "Source Text"].forEach(title => {
+
+            const th = document.createElement("th");
+            th.textContent = title;
+
+            headRow.appendChild(th);
+
+        });
+
+        thead.appendChild(headRow);
+
+        const tbody = document.createElement("tbody");
+
+        groups.forEach(group => {
+
+            group.items.forEach((item, index) => {
+
+                const row = document.createElement("tr");
+
+                const fieldCell = document.createElement("td");
+
+                fieldCell.appendChild(
+                    document.createTextNode(
+                        FIELD_LABELS[group.field] || group.field
+                    )
+                );
+
+                if (group.items.length > 1) {
+
+                    const candidate = document.createElement("div");
+                    candidate.className = "candidate-index";
+
+                    candidate.textContent =
+                        `Candidate ${index + 1} of ${group.items.length}`;
+
+                    fieldCell.appendChild(candidate);
+                }
+
+                const valueCell = buildValueCell(group.field, item);
+
+                const sourceCell = document.createElement("td");
+                sourceCell.className = "source-text";
+
+                sourceCell.textContent = hasText(item.source_text)
+                    ? String(item.source_text)
+                    : "Source sentence unavailable";
+
+                row.append(fieldCell, valueCell, sourceCell);
+
+                tbody.appendChild(row);
+
+            });
+
+        });
+
+        table.append(thead, tbody);
+        wrapper.appendChild(table);
+
+        return wrapper;
+    }
+
+
+    function buildResultCard(documentId, entry) {
+
+        const card = document.createElement("article");
+        card.className = "document-result";
+        card.dataset.documentId = String(documentId);
+
+        const header = document.createElement("div");
+        header.className = "result-header";
+
+        const title = document.createElement("h3");
+        title.className = "document-result-title";
+        title.textContent = entry.filename || "Uploaded document";
+
+        header.appendChild(title);
+
+        if (typeof entry.characterCount === "number") {
+
+            const meta = document.createElement("span");
+            meta.className = "result-meta";
+
+            meta.textContent =
+                `${entry.characterCount} characters read`;
+
+            header.appendChild(meta);
+        }
+
+        card.appendChild(header);
+
+        const groups = collectCandidates(entry.clinicalInformation);
+
+        if (groups === null) {
+
+            const notice = document.createElement("div");
+            notice.className = "empty-result";
+
+            notice.textContent =
+                "The extraction finished, but no clinical information " +
+                "data was returned for this document.";
+
+            card.appendChild(notice);
+
+            return card;
+        }
+
+        const totalValues = groups.reduce(
+            (total, group) => total + group.items.length,
+            0
+        );
+
+        const summary = document.createElement("div");
+        summary.className = "clinical-summary";
+
+        summary.append(
+            buildSummaryItem("Fields identified", groups.length),
+            buildSummaryItem("Values identified", totalValues)
+        );
+
+        card.appendChild(summary);
+
+        if (totalValues === 0) {
+
+            const empty = document.createElement("div");
+            empty.className = "empty-result";
+
+            empty.textContent =
+                "No clinical information was identified in this document. " +
+                "The text was read successfully, but it did not contain any " +
+                "of the supported fields (age, gender, BMI, blood glucose, " +
+                "HbA1c, blood pressure or weight) in a recognisable format.";
+
+            card.appendChild(empty);
+
+            return card;
+        }
+
+        card.appendChild(buildCandidatesTable(groups));
+
+        return card;
+    }
+
+
+    // --------------------------------------------------
+    // Render clinical information for all processed documents
+    // --------------------------------------------------
+
+    function renderClinicalResults() {
+
+        clinicalResultsContainer.replaceChildren();
+
+        extractionResults.forEach((entry, documentId) => {
+
+            clinicalResultsContainer.appendChild(
+                buildResultCard(documentId, entry)
+            );
+
+        });
+
+        const count = extractionResults.size;
+
+        clinicalDocumentName.textContent = count === 1
+            ? "Showing results for 1 document."
+            : `Showing results for ${count} documents.`;
+
+        clinicalSection.hidden = count === 0;
+    }
+
+
+    // --------------------------------------------------
+    // Keep per-document results in sync with extraction outcomes
+    // --------------------------------------------------
+
+    function recordExtractionResult(documentId, result) {
+
+        if (result && result.extraction_status === "extracted") {
+
+            // Map.set on an existing key updates that document's entry
+            // in place, so reprocessing replaces only its own results.
+            extractionResults.set(documentId, {
+                filename: result.filename,
+                characterCount: result.character_count,
+                clinicalInformation: result.clinical_information
+            });
+
+        } else {
+
+            // Failed or OCR-required: never keep stale values.
+            extractionResults.delete(documentId);
+        }
+
+        renderClinicalResults();
+    }
+
+
+    function scrollToResult(documentId) {
+
+        const card = clinicalResultsContainer.querySelector(
+            `[data-document-id="${Number(documentId)}"]`
+        );
+
+        const target = card || clinicalSection;
+
+        if (!clinicalSection.hidden) {
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    }
+
+
+    // --------------------------------------------------
+    // Run extraction for a document
+    // --------------------------------------------------
+
+    async function extractDocument(documentId, button = null) {
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Extracting...";
+        }
+
+        showMessage(
+            "Reading your document and identifying clinical information...",
+            "info"
+        );
 
         try {
 
             const response = await fetch(
-                "{{ url_for('patient.demo_record') }}",
+                `/patient/documents/${documentId}/extract`,
                 {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json"
-                    },
+                    method: "POST",
                     credentials: "same-origin"
                 }
             );
 
-            const data = await response.json();
+            const result = await response.json();
 
-            if (!response.ok || !data.success) {
+            if (!response.ok || !result.success) {
+
                 throw new Error(
-                    data.message || "Unable to load demonstration record."
+                    result.message || "Document extraction failed."
                 );
             }
 
-            demoRecord = data.record;
+            recordExtractionResult(documentId, result);
 
-            document.getElementById("record-name").textContent =
-                demoRecord.record_name;
+            if (result.extraction_status === "extracted") {
 
-            document.getElementById("record-id").textContent =
-                "Record ID: " + demoRecord.record_id;
+                showMessage(
+                    `${result.filename}: Text extraction completed successfully. ` +
+                    `${result.character_count} characters extracted.`,
+                    "success"
+                );
 
-            displayStructuredData(demoRecord.structured_data);
+                scrollToResult(documentId);
 
-            document.getElementById("clinical-note").textContent =
-                demoRecord.clinical_note;
+            } else if (result.extraction_status === "needs_ocr") {
 
-            loadingMessage.classList.add("hidden");
-            recordContent.classList.remove("hidden");
+                showMessage(
+                    result.message,
+                    "info"
+                );
 
-            predictButton.disabled = false;
+            } else {
+
+                showMessage(
+                    result.message || "Extraction completed.",
+                    "info"
+                );
+            }
+
+            await loadUploadedDocuments(false);
+
+            return result;
 
         } catch (error) {
 
-            loadingMessage.classList.add("hidden");
+            recordExtractionResult(documentId, null);
 
-            errorMessage.textContent =
-                error.message || "An unexpected error occurred.";
+            showMessage(error.message, "error");
 
-            errorMessage.classList.remove("hidden");
+            await loadUploadedDocuments(false);
+
+            return null;
+
+        } finally {
+
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Retry Extraction";
+            }
 
         }
     }
 
 
-    function displayAttention(attention) {
+    // --------------------------------------------------
+    // Automatically extract pending supported documents
+    // --------------------------------------------------
 
-        const container = document.getElementById("attention-results");
+    async function extractPendingDocuments(documents) {
 
-        container.replaceChildren();
-
-        const modalities = [
-            {
-                name: "Structured Data",
-                value: Number(attention.structured)
-            },
-            {
-                name: "Clinical Text",
-                value: Number(attention.text)
-            }
-        ];
-
-        modalities.forEach(item => {
-
-            const wrapper = document.createElement("div");
-            wrapper.className = "attention-item";
-
-            const percentage = Math.max(
-                0,
-                Math.min(100, item.value * 100)
-            );
-
-            const label = document.createElement("strong");
-
-            label.textContent =
-                `${item.name}: ${percentage.toFixed(2)}%`;
-
-            const bar = document.createElement("div");
-            bar.className = "bar";
-
-            const fill = document.createElement("div");
-            fill.className = "bar-fill";
-            fill.style.width = `${percentage}%`;
-
-            bar.appendChild(fill);
-
-            wrapper.appendChild(label);
-            wrapper.appendChild(bar);
-
-            container.appendChild(wrapper);
-
-        });
-    }
-
-
-    function displayPrediction(data) {
-
-        const prediction = data.prediction;
-
-        const label = document.getElementById("predicted-label");
-
-        label.textContent = prediction.predicted_label;
-
-        label.className =
-            prediction.predicted_class === 1
-                ? "result-positive"
-                : "result-negative";
-
-        document.getElementById("probability").textContent =
-            "Classification probability: " +
-            (prediction.probability * 100).toFixed(2) + "%";
-
-        document.getElementById("threshold").textContent =
-            "Classification threshold: " +
-            Number(prediction.threshold).toFixed(4);
-
-        document.getElementById("prediction-id").textContent =
-            "Prediction ID: " + data.prediction_id;
-
-        document.getElementById("model-name").textContent =
-            "Model: " + data.model.name;
-
-        displayAttention(data.attention);
-
-        resultCard.classList.remove("hidden");
-
-        resultCard.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }
-
-
-    async function generatePrediction() {
-
-        if (!demoRecord) {
+        if (extractionInProgress) {
             return;
         }
 
-        predictButton.disabled = true;
+        const pendingDocuments = documents.filter(item => {
 
-        predictionMessage.textContent =
-            "Processing structured data and clinical text. Please wait...";
+            const extension = item.file_type.toLowerCase();
 
-        predictionMessage.classList.remove("hidden", "error");
+            return (
+                item.extraction_status === "pending" &&
+                EXTRACTABLE_EXTENSIONS.includes(extension)
+            );
+
+        });
+
+        if (pendingDocuments.length === 0) {
+            return;
+        }
+
+        extractionInProgress = true;
+        uploadButton.disabled = true;
+
+        let extractedAny = false;
+
+        try {
+
+            for (const pendingDocument of pendingDocuments) {
+
+                // A problem with one document must not stop the others.
+                try {
+
+                    showMessage(
+                        `Extracting text from ${pendingDocument.filename}...`,
+                        "info"
+                    );
+
+                    const response = await fetch(
+                        `/patient/documents/${pendingDocument.id}/extract`,
+                        {
+                            method: "POST",
+                            credentials: "same-origin"
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+
+                        console.error(
+                            `Extraction failed for ${pendingDocument.filename}:`,
+                            data.message
+                        );
+
+                        recordExtractionResult(pendingDocument.id, null);
+
+                        showMessage(
+                            `${pendingDocument.filename}: ` +
+                            (data.message || "Extraction failed."),
+                            "error"
+                        );
+
+                    } else if (data.extraction_status === "extracted") {
+
+                        showMessage(
+                            `${pendingDocument.filename}: ${data.character_count} characters extracted successfully.`,
+                            "success"
+                        );
+
+                        recordExtractionResult(pendingDocument.id, data);
+
+                        extractedAny = true;
+
+                    } else if (data.extraction_status === "needs_ocr") {
+
+                        recordExtractionResult(pendingDocument.id, null);
+
+                        showMessage(
+                            `${pendingDocument.filename}: OCR is required.`,
+                            "info"
+                        );
+                    }
+
+                } catch (documentError) {
+
+                    console.error(
+                        `Automatic extraction error for ${pendingDocument.filename}:`,
+                        documentError
+                    );
+
+                    recordExtractionResult(pendingDocument.id, null);
+
+                    showMessage(
+                        `${pendingDocument.filename}: an error occurred while processing this document.`,
+                        "error"
+                    );
+                }
+
+                await loadUploadedDocuments(false);
+
+            }
+
+        } catch (error) {
+
+            console.error("Automatic extraction error:", error);
+
+            showMessage(
+                "An error occurred while processing your documents.",
+                "error"
+            );
+
+        } finally {
+
+            extractionInProgress = false;
+
+            uploadButton.disabled = selectedFiles.length === 0;
+
+            await loadUploadedDocuments(false);
+
+            if (extractedAny) {
+
+                clinicalSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+        }
+    }
+
+
+    // --------------------------------------------------
+    // Upload documents
+    // --------------------------------------------------
+
+    uploadForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (selectedFiles.length === 0) {
+
+            showMessage(
+                "Please select at least one document.",
+                "error"
+            );
+
+            return;
+        }
+
+        const error = validateFiles(selectedFiles);
+
+        if (error) {
+
+            showMessage(error, "error");
+
+            return;
+        }
+
+        const formData = new FormData();
+
+        selectedFiles.forEach(file => {
+            formData.append("documents", file);
+        });
+
+        uploadButton.disabled = true;
+        uploadButton.textContent = "Uploading...";
+
+        showMessage(
+            "Uploading your documents. Please wait.",
+            "info"
+        );
 
         try {
 
             const response = await fetch(
-                "{{ url_for('prediction.run_prediction') }}",
+                "{{ url_for('patient.upload_documents') }}",
                 {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    credentials: "same-origin",
-                    body: JSON.stringify({
-                        structured_data: demoRecord.structured_data,
-                        clinical_note: demoRecord.clinical_note
-                    })
+                    body: formData,
+                    credentials: "same-origin"
                 }
             );
 
-            const data = await response.json();
+            const result = await response.json();
 
-            if (!response.ok || !data.success) {
+            if (!response.ok || !result.success) {
+
                 throw new Error(
-                    data.message || "Prediction generation failed."
+                    result.message || "Document upload failed."
                 );
             }
 
-            predictionMessage.textContent =
-                "Prediction generated and saved successfully.";
+            selectedFiles = [];
 
-            displayPrediction(data);
+            renderFiles();
+
+            showMessage(
+                "Documents uploaded successfully. Starting text extraction for supported documents...",
+                "success"
+            );
+
+            await loadUploadedDocuments(true);
 
         } catch (error) {
 
-            predictionMessage.textContent =
-                error.message || "Unable to generate prediction.";
+            showMessage(error.message, "error");
 
-            predictionMessage.classList.add("error");
+        } finally {
 
-            predictButton.disabled = false;
+            uploadButton.textContent = "Upload Documents";
+
+            uploadButton.disabled =
+                selectedFiles.length === 0 || extractionInProgress;
 
         }
+
+    });
+
+
+    // --------------------------------------------------
+    // Load previously uploaded documents
+    // --------------------------------------------------
+
+    async function loadUploadedDocuments(autoExtract = false) {
+
+        try {
+
+            const response = await fetch(
+                "{{ url_for('patient.uploaded_documents') }}",
+                {
+                    credentials: "same-origin"
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+
+                throw new Error(
+                    "Unable to retrieve uploaded documents."
+                );
+            }
+
+            // Drop displayed results for documents that are no longer
+            // in the "extracted" state on the server (for example while
+            // being reprocessed, or after a failure), so stale values
+            // are never shown.
+            const extractedIds = new Set(
+                result.documents
+                    .filter(item => item.extraction_status === "extracted")
+                    .map(item => item.id)
+            );
+
+            let prunedResults = false;
+
+            Array.from(extractionResults.keys()).forEach(documentId => {
+
+                if (!extractedIds.has(documentId)) {
+                    extractionResults.delete(documentId);
+                    prunedResults = true;
+                }
+
+            });
+
+            if (prunedResults) {
+                renderClinicalResults();
+            }
+
+            uploadedList.replaceChildren();
+
+            result.documents.forEach(file => {
+
+                const item = document.createElement("li");
+
+                const header = document.createElement("div");
+                header.className = "document-header";
+
+                const filename = document.createElement("span");
+                filename.className = "document-name";
+
+                filename.textContent =
+                    `${file.filename} (${file.file_type})`;
+
+                const uploadStatus = document.createElement("span");
+                uploadStatus.className = "document-status";
+
+                uploadStatus.textContent =
+                    file.status === "uploaded"
+                        ? "Uploaded"
+                        : file.status;
+
+                header.append(filename, uploadStatus);
+
+                const extraction = document.createElement("div");
+
+                extraction.className = "document-details";
+
+                const extension = file.file_type.toLowerCase();
+
+                const status = getExtractionStatus(
+                    file.extraction_status
+                );
+
+                const extractionStatus = document.createElement("span");
+
+                extractionStatus.className =
+                    `document-status ${status.className}`;
+
+                extractionStatus.textContent =
+                    status.label;
+
+                extraction.appendChild(extractionStatus);
+
+                if (!EXTRACTABLE_EXTENSIONS.includes(extension)) {
+
+                    const unsupported = document.createElement("p");
+
+                    unsupported.className = "document-details";
+
+                    unsupported.textContent =
+                        "Extraction support for this format is not implemented yet.";
+
+                    extraction.appendChild(unsupported);
+
+                }
+
+                if (file.extraction_error) {
+
+                    const error = document.createElement("p");
+
+                    error.className = "document-error";
+
+                    error.textContent = file.extraction_error;
+
+                    extraction.appendChild(error);
+
+                }
+
+                if (file.extracted_at) {
+
+                    const extractedAt = document.createElement("p");
+
+                    extractedAt.className = "document-details";
+
+                    extractedAt.textContent =
+                        `Last processed: ${new Date(file.extracted_at).toLocaleString()}`;
+
+                    extraction.appendChild(extractedAt);
+
+                }
+
+                const canExtract =
+                    EXTRACTABLE_EXTENSIONS.includes(extension);
+
+                // Extracted values are not stored by the backend yet, so
+                // after a page refresh an extracted document has no values
+                // to show until its extraction is run again.
+                if (
+                    canExtract &&
+                    file.extraction_status === "extracted" &&
+                    !extractionResults.has(file.id)
+                ) {
+
+                    const notStored = document.createElement("p");
+
+                    notStored.className = "document-details";
+
+                    notStored.textContent =
+                        "Extracted values are not stored yet, so they are " +
+                        "not shown after a page refresh. Re-run extraction " +
+                        "to display them again.";
+
+                    extraction.appendChild(notStored);
+
+                }
+
+                item.append(header, extraction);
+
+                if (
+                    canExtract &&
+                    ["pending", "failed", "extracted"].includes(file.extraction_status)
+                ) {
+
+                    const extractButton = document.createElement("button");
+
+                    extractButton.type = "button";
+                    extractButton.className = "extract-button";
+
+                    if (file.extraction_status === "failed") {
+                        extractButton.textContent = "Retry Extraction";
+                    } else if (file.extraction_status === "extracted") {
+                        extractButton.textContent = "Re-run Extraction";
+                    } else {
+                        extractButton.textContent = "Extract Text";
+                    }
+
+                    extractButton.addEventListener("click", async () => {
+
+                        if (extractionInProgress) {
+                            return;
+                        }
+
+                        await extractDocument(
+                            file.id,
+                            extractButton
+                        );
+
+                    });
+
+                    item.appendChild(extractButton);
+                }
+
+                uploadedList.appendChild(item);
+
+            });
+
+            uploadedSection.hidden =
+                result.documents.length === 0;
+
+            if (autoExtract && !extractionInProgress) {
+
+                await extractPendingDocuments(result.documents);
+
+            }
+
+            return result.documents;
+
+        } catch (error) {
+
+            console.error("Document history error:", error);
+
+            showMessage(
+                "Unable to load your uploaded documents.",
+                "error"
+            );
+
+            return [];
+
+        }
+
     }
 
 
-    predictButton.addEventListener(
-        "click",
-        generatePrediction
-    );
+    // --------------------------------------------------
+    // Initialize assessment page
+    // --------------------------------------------------
 
+    async function initializeAssessmentPage() {
 
-    loadDemoRecord();
+        const documents = await loadUploadedDocuments(false);
+
+        await extractPendingDocuments(documents);
+
+    }
+
+    initializeAssessmentPage();
 
 </script>
 
